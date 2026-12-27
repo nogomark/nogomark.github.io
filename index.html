@@ -168,26 +168,123 @@
     background: var(--hover-bg);
   }
 
+  /* 햄버거 버튼: 데스크톱에서는 숨김 */
+  .menu-toggle {
+    display: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.2s ease, background 0.2s;
+  }
+
+  .menu-toggle:hover span {
+    background: var(--warm);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--warm);
+    outline-offset: 2px;
+  }
+
+  /* 메뉴가 열리면 세 줄이 X 모양으로 바뀐다 */
+  nav.menu-open .menu-toggle span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  nav.menu-open .menu-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  nav.menu-open .menu-toggle span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
   @media (max-width: 600px) {
     nav {
-      flex-direction: column;
-      gap: 12px;
+      flex-wrap: wrap;
       padding: 16px 24px;
     }
 
+    .menu-toggle {
+      display: flex;
+    }
+
+    /* 모바일: 링크 묶음은 평소에 숨기고, 햄버거를 누르면 nav 아래로 세로 펼침 */
     .nav-links {
-      gap: 20px;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      flex-basis: 100%;
+      width: 100%;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--faint);
     }
 
-    /* 모바일: 드롭다운을 메뉴 글자 쪽으로 펼치고, 오른쪽 끝 CONTACT만 왼쪽으로 펼쳐 화면 밖으로 나가지 않게 */
+    nav.menu-open .nav-links {
+      display: flex;
+    }
+
+    nav .dropdown,
+    nav > .nav-links > a,
+    nav .theme-toggle {
+      width: 100%;
+    }
+
+    .dropdown {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .dropdown-trigger,
+    .nav-links > a {
+      display: block;
+      padding: 12px 0;
+    }
+
+    /* 모바일: 드롭다운은 호버 대신 탭(.open)으로 펼친다 */
     .dropdown-menu {
-      left: 0;
-      right: auto;
+      position: static;
+      display: none;
+      box-shadow: none;
+      border: none;
+      border-left: 1px solid var(--faint);
+      margin: 0 0 8px 8px;
+      min-width: 0;
+      background: transparent;
     }
 
-    .nav-links .dropdown:last-of-type .dropdown-menu {
-      left: auto;
-      right: 0;
+    .dropdown:hover .dropdown-menu {
+      display: none;
+    }
+
+    .dropdown.open .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 16px;
+    }
+
+    .theme-toggle {
+      margin-top: 12px;
+      width: 36px;
+      height: 36px;
     }
   }
 
@@ -757,7 +854,10 @@
 
 <nav>
   <a href="" class="nav-logo" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">하늘바다의 세상</a>
-  <div class="nav-links">
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <div class="dropdown">
       <span class="dropdown-trigger">글 ▾</span>
       <div class="dropdown-menu">
@@ -953,6 +1053,38 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       paint();
+    });
+  })();
+</script>
+
+<script>
+  /* 모바일 햄버거 메뉴 — 세 줄 버튼을 누르면 메뉴가 펼쳐지고, 드롭다운은 탭으로 펼침 */
+  (function () {
+    var nav = document.querySelector('nav');
+    var toggle = document.getElementById('menu-toggle');
+    var mobile = window.matchMedia('(max-width: 600px)');
+
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('menu-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+
+    document.querySelectorAll('.dropdown > .dropdown-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        if (!mobile.matches) return;
+        trigger.parentElement.classList.toggle('open');
+      });
+    });
+
+    /* 화면이 넓어지면 모바일 상태를 정리 */
+    mobile.addEventListener('change', function (e) {
+      if (!e.matches) {
+        nav.classList.remove('menu-open');
+        document.querySelectorAll('.dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', '메뉴 열기');
+      }
     });
   })();
 </script>
