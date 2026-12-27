@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  /* 저장된 테마가 없으면 라이트 모드가 기본값. 깜빡임 방지를 위해 가장 먼저 실행 */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 <title>하늘바다의 세상</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -640,6 +649,66 @@
       padding: 24px;
     }
   }
+  /* ── 테마 토글 ── */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--faint);
+    background: transparent;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .theme-toggle:hover {
+    color: var(--warm);
+    border-color: var(--warm);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--warm);
+    outline-offset: 2px;
+  }
+
+  /* ── 다크 모드 ── */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #ece8e1;
+    --paper: #141413;
+    --warm: #c9a461;
+    --muted: #aaa397;
+    --faint: #2e2c28;
+    --accent: #dcb878;
+    --hover-bg: #1e1d1a;
+  }
+
+  html[data-theme="dark"] nav {
+    background: rgba(20, 20, 19, 0.9);
+  }
+
+  html[data-theme="dark"] .dropdown-menu {
+    background: #1a1917;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  html[data-theme="dark"] .excerpt-card {
+    background: #1b1a17;
+  }
+
+  html[data-theme="dark"] .excerpt-turn p {
+    color: #d9d3c7;
+  }
+
+  html[data-theme="dark"] .guestbook-embed iframe {
+    background: #1a1917;
+  }
 </style>
 </head>
 <body>
@@ -670,6 +739,7 @@
         <a href="https://ig.me/m/writeinlife" target="_blank">DM</a>
       </div>
     </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환" aria-pressed="false">☾</button>
   </div>
 </nav>
 
@@ -819,5 +889,29 @@
   <p>역사학도 출신 · 출간 작가를 꿈꾸며</p>
 </footer>
 
+<script>
+  /* 테마 토글 버튼 동작 — 선택은 localStorage('theme')에 저장되어 페이지를 옮겨도 유지됨 */
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+
+    var paint = function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.textContent = dark ? '☀' : '☾';
+      btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+      btn.setAttribute('title', dark ? '라이트 모드' : '다크 모드');
+      btn.setAttribute('aria-pressed', String(dark));
+    };
+
+    paint();
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+</script>
 </body>
 </html>
