@@ -84,6 +84,12 @@
     color: var(--warm);
   }
 
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
   .nav-links {
     display: flex;
     align-items: center;
@@ -219,12 +225,26 @@
       padding: 16px 24px;
     }
 
-    .menu-toggle {
-      display: flex;
+    /* 모바일: 우측 묶음(메뉴 내용·다크 모드·햄버거)을 nav 한 줄에 직접 배치 */
+    .nav-right {
+      display: contents;
     }
 
-    /* 모바일: 링크 묶음은 평소에 숨기고, 햄버거를 누르면 nav 아래로 세로 펼침 */
+    .nav-logo { order: 0; }
+
+    .theme-toggle {
+      order: 1;
+      margin-left: auto;
+    }
+
+    .menu-toggle {
+      display: flex;
+      order: 2;
+    }
+
+    /* 링크 묶음은 평소에 숨기고, 햄버거를 누르면 nav 아래로 세로 펼침 */
     .nav-links {
+      order: 3;
       display: none;
       flex-direction: column;
       align-items: stretch;
@@ -240,9 +260,8 @@
       display: flex;
     }
 
-    nav .dropdown,
-    nav > .nav-links > a,
-    nav .theme-toggle {
+    .nav-links .dropdown,
+    .nav-links > a {
       width: 100%;
     }
 
@@ -281,11 +300,6 @@
       padding: 10px 16px;
     }
 
-    .theme-toggle {
-      margin-top: 12px;
-      width: 36px;
-      height: 36px;
-    }
   }
 
   .logo-link {
@@ -854,9 +868,7 @@
 
 <nav>
   <a href="" class="nav-logo" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">하늘바다의 세상</a>
-  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-right">
   <div class="nav-links" id="nav-links">
     <div class="dropdown">
       <span class="dropdown-trigger">글 ▾</span>
@@ -881,7 +893,11 @@
         <a href="https://ig.me/m/writeinlife" target="_blank">DM</a>
       </div>
     </div>
+  </div>
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환" aria-pressed="false">☾</button>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
