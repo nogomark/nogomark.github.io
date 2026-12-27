@@ -734,87 +734,12 @@
     pointer-events: none;
     z-index: 0;
   }
-
-  /* ── 산타 썰매 (페이지 열 때 한 번, 약 30초) ── */
-  .santa-ride {
-    position: fixed;
-    top: 12vh;
-    left: 0;
-    width: 360px;
-    pointer-events: none;
-    z-index: 50;
-    will-change: transform;
-    transform: translateX(-380px);
-    animation: santa-fly 30s linear forwards;
-  }
-
-  .santa-ride svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  .santa-bob {
-    animation: santa-bob 0.5s ease-in-out infinite alternate;
-  }
-
-  @keyframes santa-fly {
-    from { transform: translateX(-380px); }
-    to   { transform: translateX(calc(100vw + 40px)); }
-  }
-
-  @keyframes santa-bob {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-4px); }
-  }
 </style>
 </head>
 <body>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 
-<div class="santa-ride" id="santa" aria-hidden="true">
-  <svg viewBox="-10 0 370 140" xmlns="http://www.w3.org/2000/svg">
-    <g class="santa-bob">
-      <!-- 루돌프 (오른쪽 앞에서 썰매를 끎) -->
-      <g transform="translate(150,0)">
-        <path d="M-14 96 L-20 122 M2 98 L0 124 M24 98 L28 124 M36 96 L42 122" stroke="#5a3a1f" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="0" cy="80" rx="36" ry="17" fill="#8a5a33"/>
-        <path d="M30 70 Q40 58 50 62 L54 66 Q44 74 30 76 Z" fill="#8a5a33"/>
-        <circle cx="54" cy="58" r="11" fill="#8a5a33"/>
-        <circle cx="64" cy="56" r="3.6" fill="#c0392b"/>
-        <path d="M50 50 L44 30 M50 50 L38 40 M54 48 L58 26 M54 48 L66 36" stroke="#5a3a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="58" cy="54" r="1.6" fill="#222"/>
-      </g>
-      <g transform="translate(220,0)">
-        <path d="M-14 96 L-20 122 M2 98 L0 124 M24 98 L28 124 M36 96 L42 122" stroke="#5a3a1f" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="0" cy="80" rx="36" ry="17" fill="#a06a3c"/>
-        <path d="M30 70 Q40 58 50 62 L54 66 Q44 74 30 76 Z" fill="#a06a3c"/>
-        <circle cx="54" cy="58" r="11" fill="#a06a3c"/>
-        <circle cx="64" cy="56" r="3.6" fill="#c0392b"/>
-        <path d="M50 50 L44 30 M50 50 L38 40 M54 48 L58 26 M54 48 L66 36" stroke="#5a3a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="58" cy="54" r="1.6" fill="#222"/>
-      </g>
-
-      <!-- 산타 -->
-      <path d="M28 62 Q44 56 60 62 L62 84 L26 84 Z" fill="#c0392b"/>
-      <circle cx="44" cy="50" r="11" fill="#f5d0b0"/>
-      <path d="M31 46 L44 18 L58 46 Z" fill="#c0392b"/>
-      <circle cx="44" cy="18" r="3.5" fill="#fff"/>
-      <rect x="32" y="44" width="25" height="4" rx="2" fill="#fff"/>
-      <ellipse cx="44" cy="58" rx="9" ry="6" fill="#fff"/>
-      <circle cx="40" cy="49" r="1.4" fill="#222"/>
-      <circle cx="48" cy="49" r="1.4" fill="#222"/>
-
-      <!-- 썰매 -->
-      <path d="M0 70 Q8 100 46 100 L110 100 Q118 96 116 80 L112 70 Z" fill="#c0392b"/>
-      <path d="M0 70 L112 70" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-6 106 Q60 116 122 106" stroke="#8a8a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M116 82 L130 80" stroke="#5a3a1f" stroke-width="2" stroke-linecap="round"/>
-    </g>
-  </svg>
-</div>
 
 <nav>
   <a href="" class="nav-logo" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;">하늘바다의 세상</a>
@@ -1100,17 +1025,5 @@
   })();
 </script>
 
-<script>
-  /* 산타 썰매: 페이지를 열 때 한 번 지나가고 사라짐. 동작 줄이기 설정 시에는 건너뜀 */
-  (function () {
-    var santa = document.getElementById('santa');
-    if (!santa) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      santa.remove();
-      return;
-    }
-    santa.addEventListener('animationend', function () { santa.remove(); });
-  })();
-</script>
 </body>
 </html>
