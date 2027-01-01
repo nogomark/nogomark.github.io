@@ -818,6 +818,21 @@
     outline-offset: 2px;
   }
 
+  /* ── 새해 해돋이 ── */
+  .new-year-greeting {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--warm);
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.55s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .new-year-greeting { animation: none; opacity: 1; }
+  }
+
   /* ── 다크 모드 ── */
   html[data-theme="dark"] {
     color-scheme: dark;
@@ -905,9 +920,10 @@
 
 <!-- HEADER -->
 <header>
-  <p class="header-label">Portfolio · 2026</p>
+  <p class="header-label">Portfolio · 2027</p>
   <h1>하늘<span>바다</span></h1>
   <p class="subtitle">출간 작가를 꿈꾸는 역사학도 출신 직장인</p>
+  <p class="new-year-greeting">2027년, 새해 복 많이 받으세요</p>
 </header>
 
 <div class="rule"></div>
@@ -1042,8 +1058,6 @@
 </section>
 
 <footer>
-
-<footer>
   <p>© 2026 하늘바다</p>
   <p>역사학도 출신 · 출간 작가를 꿈꾸며</p>
 </footer>
@@ -1106,7 +1120,7 @@
 </script>
 
 <script>
-  /* 눈 내리는 효과 — 글 뒤에서 흩날림. 다크 모드에선 흰 눈, 라이트 모드에선 회색빛 눈.
+  /* 금가루 효과 — 글 뒤에서 흩날림. 다크 모드에선 밝은 금빛, 라이트 모드에선 짙은 금빛.
      동작 줄이기를 설정한 사용자에게는 움직이지 않는 정지 화면으로 표시 */
   (function () {
     var canvas = document.getElementById('snow');
@@ -1145,7 +1159,7 @@
     var draw = function () {
       ctx.clearRect(0, 0, W, H);
       var rgb = document.documentElement.getAttribute('data-theme') === 'dark'
-        ? '255,255,255' : '110,120,132';
+        ? '240,214,150' : '176,138,68';
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         ctx.beginPath();
