@@ -883,6 +883,9 @@
   .intro-label { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; letter-spacing: 0.3em; opacity: 0.75; margin-bottom: 18px; }
   .intro-title { font-family: 'Nanum Myeongjo', serif; font-size: clamp(30px, 5vw, 60px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(255,255,255,0.6); }
   .intro-sub { font-family: 'Nanum Myeongjo', serif; font-size: 18px; margin-top: 14px; letter-spacing: 0.06em; opacity: 0.85; }
+  .intro-count { font-family: 'Noto Sans KR', sans-serif; font-size: 14px; margin-top: 22px; letter-spacing: 0.02em; }
+  .intro-count span { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .intro-hint { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; margin-top: 6px; opacity: 0.7; }
   .intro-close { position: absolute; top: 24px; right: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: none; border-radius: 999px; background: rgba(20, 26, 34, 0.78); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: background 0.2s; }
   .intro-close:hover { background: var(--warm); }
   .intro-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -1022,6 +1025,8 @@ try { if (localStorage.getItem('introSeen2027') === '1') document.documentElemen
   <p class="intro-label">Portfolio · 2027 · 새해 아침</p>
   <p class="intro-title">초원에서 맞는 새해</p>
   <p class="intro-sub">양들과 함께 잠시 쉬어 가세요</p>
+  <p class="intro-count"><span data-count>60</span>초 후 블로그 화면으로 넘어갑니다</p>
+  <p class="intro-hint">닫기 버튼을 누르면 바로 들어갈 수 있습니다</p>
 </div>
 
 <button type="button" class="intro-close">닫기 <span aria-hidden="true">✕</span></button>
@@ -1417,7 +1422,11 @@ try { if (localStorage.getItem('introSeen2027') === '1') document.documentElemen
   /* 남은 시간 막대 */
   var start = performance.now();
   var raf, timer;
+  var countEl = intro.querySelector('[data-count]');
+  var lastSec = -1;
   var tick = function (now) {
+    var left = Math.max(0, Math.ceil((DURATION - (now - start)) / 1000));
+    if (left !== lastSec) { lastSec = left; countEl.textContent = left; }
     var p = Math.min((now - start) / DURATION, 1);
     bar.style.transform = 'scaleX(' + p + ')';
     if (p < 1) raf = requestAnimationFrame(tick);
