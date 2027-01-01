@@ -874,9 +874,155 @@
     pointer-events: none;
     z-index: 0;
   }
+
+  /* ── 새해 인트로 (목초지) ── */
+  .intro { position: fixed; inset: 0; z-index: 300; overflow: hidden; background: #b8dff0; transition: opacity 0.8s ease, visibility 0.8s ease; }
+  .intro.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; }
+  .intro-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .intro-text { position: absolute; top: 12vh; left: 0; right: 0; padding: 0 24px; text-align: center; color: #223040; pointer-events: none; animation: fadeUp 1.2s ease 0.4s both; }
+  .intro-label { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; letter-spacing: 0.3em; opacity: 0.75; margin-bottom: 18px; }
+  .intro-title { font-family: 'Nanum Myeongjo', serif; font-size: clamp(30px, 5vw, 60px); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; text-shadow: 0 1px 12px rgba(255,255,255,0.6); }
+  .intro-sub { font-family: 'Nanum Myeongjo', serif; font-size: 15px; margin-top: 14px; letter-spacing: 0.06em; opacity: 0.85; }
+  .intro-close { position: absolute; top: 24px; right: 24px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: none; border-radius: 999px; background: rgba(20, 26, 34, 0.78); color: #fff; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: background 0.2s; }
+  .intro-close:hover { background: var(--warm); }
+  .intro-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .intro-close span { font-size: 13px; }
+  .intro-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(34, 48, 64, 0.15); z-index: 2; }
+  .intro-bar span { display: block; height: 100%; background: #6f5217; transform-origin: left center; transform: scaleX(1); }
+  .intro-open { overflow: hidden; }
+  .intro-open .header-label, .intro-open h1, .intro-open .subtitle, .intro-open .quote-section, .intro-open .new-year-greeting { animation-play-state: paused; }
+  @media (max-width: 600px) { .intro-close { top: 16px; right: 16px; } .intro-text { top: 9vh; } }
 </style>
 </head>
-<body>
+<body class="intro-open">
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="새해 인트로">
+<svg class="intro-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="introSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9d8f0"/>
+      <stop offset="0.6" stop-color="#e3f3f8"/>
+      <stop offset="1" stop-color="#fff1cc"/>
+    </linearGradient>
+    <radialGradient id="introSun">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="0.5" stop-color="#ffe7a0"/>
+      <stop offset="1" stop-color="#ffd978" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="introHillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b5d898"/>
+      <stop offset="1" stop-color="#9cc77f"/>
+    </linearGradient>
+    <linearGradient id="introField" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a6d07a"/>
+      <stop offset="1" stop-color="#5f9c3f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#introSky)"/>
+
+  <!-- 해돋이: 지평선 아래에서 떠오른다 -->
+  <g>
+    <circle cx="1160" cy="600" r="170" fill="url(#introSun)">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1160" cy="600" r="54" fill="#fff4c4"/>
+    <animateTransform attributeName="transform" type="translate" values="0 70;0 0" dur="6s" fill="freeze"/>
+  </g>
+
+  <!-- 구름 -->
+  <g fill="#ffffff" opacity="0.92">
+    <g>
+      <ellipse cx="200" cy="150" rx="95" ry="26"/><ellipse cx="250" cy="130" rx="52" ry="32"/><ellipse cx="160" cy="138" rx="44" ry="22"/>
+      <animateTransform attributeName="transform" type="translate" values="-400 0;1900 0" dur="80s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="700" cy="230" rx="70" ry="18"/><ellipse cx="740" cy="215" rx="40" ry="24"/>
+      <animateTransform attributeName="transform" type="translate" values="-400 0;1900 0" dur="95s" begin="-40s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="1100" cy="110" rx="80" ry="22"/><ellipse cx="1140" cy="96" rx="44" ry="26"/>
+      <animateTransform attributeName="transform" type="translate" values="-400 0;1900 0" dur="70s" begin="-15s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- 먼 언덕과 나무 -->
+  <path d="M0 560 C220 500 400 520 580 560 S900 500 1120 548 S1440 500 1600 540 L1600 900 L0 900 Z" fill="url(#introHillFar)"/>
+  <g transform="translate(200,548)"><rect x="-3" y="4" width="6" height="16" fill="#6e5230"/><circle cy="-2" r="20" fill="#6fa55a"/></g>
+  <g transform="translate(1430,530)"><rect x="-3" y="4" width="6" height="16" fill="#6e5230"/><circle cy="-2" r="20" fill="#6fa55a"/></g>
+  <g transform="translate(1505,546)"><rect x="-2.5" y="3" width="5" height="13" fill="#6e5230"/><circle cy="-1" r="16" fill="#7ab466"/></g>
+
+  <!-- 목초지 -->
+  <path d="M0 640 C300 612 620 636 900 622 S1400 604 1600 628 L1600 900 L0 900 Z" fill="url(#introField)"/>
+  <g fill="#fff8d6">
+    <circle cx="140" cy="700" r="3"/><circle cx="470" cy="720" r="3"/><circle cx="960" cy="700" r="3"/><circle cx="1380" cy="715" r="3"/><circle cx="260" cy="770" r="3"/><circle cx="1110" cy="780" r="3"/>
+  </g>
+  <g fill="#f6b8c8">
+    <circle cx="330" cy="690" r="3"/><circle cx="760" cy="690" r="3"/><circle cx="1230" cy="690" r="3"/><circle cx="640" cy="760" r="3"/><circle cx="1520" cy="700" r="3"/><circle cx="1310" cy="820" r="3"/>
+  </g>
+
+  <!-- 양 무리: 뒤쪽(작음) → 앞쪽(큼) 순서로 그림 -->
+  <g transform="translate(0,614) scale(1.1)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-200 0;1500 0" dur="34s" begin="-12s" repeatCount="indefinite"/>
+      <g data-sheep="walk"></g>
+    </g>
+  </g>
+  <g transform="translate(150,614) scale(1.0)"><g data-sheep="graze"></g></g>
+  <g transform="translate(560,618) scale(1.05)"><g data-sheep="graze"></g></g>
+  <g transform="translate(760,612) scale(1.1)"><g data-sheep="graze"></g></g>
+  <g transform="translate(1330,612) scale(1.1)"><g data-sheep="graze"></g></g>
+  <g transform="translate(1460,620) scale(1.0)"><g data-sheep="graze"></g></g>
+  <g transform="translate(300,642) scale(1.25)"><g data-sheep="graze"></g></g>
+  <g transform="translate(880,646) scale(1.25)"><g data-sheep="graze"></g></g>
+  <g transform="translate(1250,640) scale(1.25)"><g data-sheep="graze"></g></g>
+  <g transform="translate(0,650) scale(1.25)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-200 0;1300 0" dur="30s" begin="-9s" repeatCount="indefinite"/>
+      <g data-sheep="walk"></g>
+    </g>
+  </g>
+  <g transform="translate(470,657) scale(1.7)"><g data-sheep="graze"></g></g>
+  <g transform="translate(1010,655) scale(1.35)"><g data-sheep="graze"></g></g>
+  <g transform="translate(0,667) scale(1.45)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-200 0;1200 0" dur="26s" begin="-4s" repeatCount="indefinite"/>
+      <g data-sheep="walk"></g>
+    </g>
+  </g>
+  <g transform="translate(0,700) scale(1.6)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="-200 0;1250 0" dur="32s" begin="-16s" repeatCount="indefinite"/>
+      <g data-sheep="walk"></g>
+    </g>
+  </g>
+  <g transform="translate(1380,720) scale(1.8)"><g data-sheep="graze"></g></g>
+
+  <!-- 풀잎 (바람에 흔들림) -->
+  <g transform="translate(60,884)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.2s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(230,902)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.8s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(380,866)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="2.9s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(520,898)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.5s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(700,874)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.1s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(880,906)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.6s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(1040,884)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.3s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(1200,902)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="2.8s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(1380,872)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.7s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(1530,898)"><g><path d="M0 0 Q-4 -12 -10 -18 M0 0 Q1 -14 2 -24 M0 0 Q6 -11 12 -15" stroke="#4a7a2c" stroke-width="2.4" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.0s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(300,745)"><g><path d="M0 0 Q-4 -10 -9 -14 M0 0 Q1 -11 2 -18 M0 0 Q5 -9 10 -11" stroke="#4d7f31" stroke-width="2" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.4s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(960,748)"><g><path d="M0 0 Q-4 -10 -9 -14 M0 0 Q1 -11 2 -18 M0 0 Q5 -9 10 -11" stroke="#4d7f31" stroke-width="2" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.0s" repeatCount="indefinite"/></g></g>
+  <g transform="translate(1290,762)"><g><path d="M0 0 Q-4 -10 -9 -14 M0 0 Q1 -11 2 -18 M0 0 Q5 -9 10 -11" stroke="#4d7f31" stroke-width="2" fill="none" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="-6;6;-6" dur="3.6s" repeatCount="indefinite"/></g></g>
+</svg>
+
+<div class="intro-text">
+  <p class="intro-label">Portfolio · 2027 · 새해 아침</p>
+  <p class="intro-title">초원에서 맞는 새해</p>
+  <p class="intro-sub">양들과 함께 잠시 쉬어 가세요</p>
+</div>
+
+<button type="button" class="intro-close">닫기 <span aria-hidden="true">✕</span></button>
+<div class="intro-bar" aria-hidden="true"><span></span></div>
+</div>
+
 
 <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -954,7 +1100,7 @@
       독후감, 시, 에세이 — 읽고 느끼고 쓰는 일을 계속하고 있습니다.
     </p>
     <div class="stat-item">
-      <div class="stat-number">98</div>
+      <div class="stat-number">97</div>
       <div class="stat-label">브런치 발행 글</div>
     </div>
     <div class="stat-item">
@@ -1202,5 +1348,84 @@
   })();
 </script>
 
+<script>
+/* 새해 인트로 — 60초 뒤 자동으로 닫히고, 닫기 버튼이나 Esc로도 닫을 수 있음 */
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+
+  var DURATION = 60000;
+  var svg = intro.querySelector('.intro-scene');
+  var bar = intro.querySelector('.intro-bar span');
+  var closeBtn = intro.querySelector('.intro-close');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 양 그리기: walk = 걷는 양, graze = 풀 뜯는 양 */
+  var sheepInner = function (mode) {
+    var walk = mode === 'walk';
+    var shadow = '<ellipse cx="52" cy="79" rx="44" ry="4.5" fill="#2f5a20" opacity=".22"/>';
+    var legX = [32, 46, 66, 80];
+    var legPhase = [1, -1, -1, 1];
+    var legs = '';
+    for (var i = 0; i < legX.length; i++) {
+      var x = legX[i], a = 22 * legPhase[i], px = x + 3;
+      var anim = walk
+        ? '<animateTransform attributeName="transform" type="rotate" values="' +
+          (-a) + ' ' + px + ' 56;' + a + ' ' + px + ' 56;' + (-a) + ' ' + px + ' 56" dur="0.7s" repeatCount="indefinite"/>'
+        : '';
+      legs += '<rect x="' + x + '" y="56" width="6" height="22" rx="3" fill="#3b3730">' + anim + '</rect>';
+    }
+    var bob = walk
+      ? '<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="0.7s" repeatCount="indefinite"/>'
+      : '';
+    var graze = mode === 'graze'
+      ? '<animateTransform attributeName="transform" type="rotate" values="0 90 40;70 90 40;70 90 40;0 90 40;0 90 40" keyTimes="0;0.18;0.72;0.84;1" dur="7s" repeatCount="indefinite"/>'
+      : '';
+    var wool =
+      '<g fill="#fbfaf5" stroke="#d6d0c1" stroke-width="1.2">' +
+      '<circle cx="40" cy="42" r="17"/><circle cx="58" cy="36" r="19"/><circle cx="76" cy="42" r="17"/>' +
+      '<circle cx="52" cy="52" r="15"/><circle cx="68" cy="54" r="14"/><circle cx="30" cy="50" r="11"/></g>';
+    var head =
+      '<g>' + graze +
+      '<ellipse cx="90" cy="22" rx="7" ry="3.5" transform="rotate(-30 90 22)" fill="#3b3730"/>' +
+      '<ellipse cx="100" cy="30" rx="10" ry="12" fill="#3b3730"/>' +
+      '<circle cx="104" cy="26" r="2" fill="#ffffff"/><circle cx="104.6" cy="26.5" r="1" fill="#1d1b18"/>' +
+      '<ellipse cx="108.5" cy="37" rx="2.6" ry="1.8" fill="#6b5e52"/></g>';
+    return shadow + '<g>' + bob + legs + wool + head + '</g>';
+  };
+
+  intro.querySelectorAll('[data-sheep]').forEach(function (g) {
+    g.innerHTML = sheepInner(g.getAttribute('data-sheep'));
+  });
+  if (reduce) svg.pauseAnimations();
+
+  /* 남은 시간 막대 */
+  var start = performance.now();
+  var raf, timer;
+  var tick = function (now) {
+    var p = Math.min((now - start) / DURATION, 1);
+    bar.style.transform = 'scaleX(' + (1 - p) + ')';
+    if (p < 1) raf = requestAnimationFrame(tick);
+  };
+
+  var onKey = function (e) { if (e.key === 'Escape') close(); };
+
+  var close = function () {
+    if (intro.classList.contains('is-hiding')) return;
+    clearTimeout(timer);
+    cancelAnimationFrame(raf);
+    document.removeEventListener('keydown', onKey);
+    intro.classList.add('is-hiding');
+    document.body.classList.remove('intro-open');
+    setTimeout(function () { intro.remove(); }, 800);
+  };
+
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  timer = setTimeout(close, DURATION);
+  raf = requestAnimationFrame(tick);
+  closeBtn.focus();
+})();
+</script>
 </body>
 </html>
