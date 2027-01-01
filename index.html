@@ -1025,8 +1025,7 @@ try { if (localStorage.getItem('introSeen2027') === '1') document.documentElemen
   <p class="intro-label">Portfolio · 2027 · 새해 아침</p>
   <p class="intro-title">초원에서 맞는 새해</p>
   <p class="intro-sub">양들과 함께 잠시 쉬어 가세요</p>
-  <p class="intro-count"><span data-count>60</span>초 후 블로그 화면으로 넘어갑니다</p>
-  <p class="intro-hint">닫기 버튼을 누르면 바로 들어갈 수 있습니다</p>
+  <p class="intro-count"><span data-count>15</span>초 후 홈페이지 화면으로 넘어갑니다</p>
 </div>
 
 <button type="button" class="intro-close">닫기 <span aria-hidden="true">✕</span></button>
@@ -1359,7 +1358,7 @@ try { if (localStorage.getItem('introSeen2027') === '1') document.documentElemen
 </script>
 
 <script>
-/* 새해 인트로 — 60초 뒤 자동으로 닫히고, 닫기 버튼이나 Esc로도 닫을 수 있음 */
+/* 새해 인트로 — 15초 뒤 자동으로 닫히고, 닫기 버튼이나 Esc로도 닫을 수 있음 */
 (function () {
   var intro = document.getElementById('intro');
   if (!intro) return;
@@ -1374,7 +1373,7 @@ try { if (localStorage.getItem('introSeen2027') === '1') document.documentElemen
   }
   try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
 
-  var DURATION = 60000;
+  var DURATION = 15000;
   var svg = intro.querySelector('.intro-scene');
   var bar = intro.querySelector('.intro-bar span');
   var closeBtn = intro.querySelector('.intro-close');
